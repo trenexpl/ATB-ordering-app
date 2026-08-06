@@ -32,9 +32,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const isOutOfStock = product.inventoryQuantity <= 0;
 
   return (
-    <div className="bg-white rounded-[32px] border border-[#e8e2d6] hover:border-[#d9d0c1] transition-all duration-300 shadow-xs flex flex-col overflow-hidden group p-4 space-y-4">
+    <div className="bg-white rounded-[32px] border border-[#f3d3dc] hover:border-[#f0bdca] transition-all duration-300 shadow-xs flex flex-col overflow-hidden group p-4 space-y-4">
       {/* Product Image & Badges Container */}
-      <div className="relative aspect-square bg-[#f9f7f2] rounded-[24px] overflow-hidden cursor-pointer flex items-center justify-center" onClick={() => onSelectProduct(product)}>
+      <div className="relative aspect-square bg-[#fff0f3] rounded-[24px] overflow-hidden cursor-pointer flex items-center justify-center" onClick={() => onSelectProduct(product)}>
         <img
           src={product.images[0]}
           alt={product.title}
@@ -48,17 +48,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Live Inventory Badge */}
         <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
           {isOutOfStock ? (
-            <span className="bg-[#a85555] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
+            <span className="bg-[#a84458] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
               Sold Out
             </span>
           ) : isLowStock ? (
-            <span className="bg-[#8c7851] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
+            <span className="bg-[#b85271] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
               <AlertTriangle className="w-3 h-3 text-white" />
               Low Stock: {product.inventoryQuantity}
             </span>
           ) : (
-            <span className="bg-[#5a5a40] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span className="bg-[#d66880] text-white text-[9px] px-2.5 py-1 rounded-full uppercase font-sans tracking-widest font-semibold flex items-center gap-1 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-pink-200 animate-pulse"></span>
               {product.inventoryQuantity} In Stock
             </span>
           )}
@@ -69,7 +69,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {product.tags.slice(0, 1).map((tag, idx) => (
             <span
               key={idx}
-              className="bg-[#f0ede4] text-[#8c7851] font-sans font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#d9d0c1]"
+              className="bg-[#fde8ee] text-[#b85271] font-sans font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#f2bdca]"
             >
               {tag}
             </span>
@@ -77,13 +77,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Quick View Overlay Button */}
-        <div className="absolute inset-0 bg-[#424231]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4">
+        <div className="absolute inset-0 bg-[#4a2831]/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4">
           <button
             onClick={(e) => {
               e.stopPropagation();
               onSelectProduct(product);
             }}
-            className="bg-white hover:bg-[#f5f2ed] text-[#5a5a40] font-sans uppercase tracking-widest font-bold text-xs px-4 py-2.5 rounded-full shadow-md flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-transform"
+            className="bg-white hover:bg-[#fde8ee] text-[#83384f] font-sans uppercase tracking-widest font-bold text-xs px-4 py-2.5 rounded-full shadow-md flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-transform"
           >
             <Eye className="w-4 h-4" />
             <span>Details</span>
@@ -96,40 +96,40 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div>
           {/* Flavor & Rating Bar */}
           <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-[#8c7851] font-sans font-semibold text-[10px] uppercase tracking-wider">{product.flavor} Chiffon</span>
+            <span className="text-[#b85271] font-sans font-semibold text-[10px] uppercase tracking-wider">{product.flavor} Chiffon</span>
             
             <button
               onClick={() => onOpenReviewModal(product)}
-              className="flex items-center gap-1 text-[#8c7851] hover:text-[#5a5a40] transition"
+              className="flex items-center gap-1 text-[#b85271] hover:text-[#83384f] transition"
               title="Click to view product reviews"
             >
-              <Star className="w-3.5 h-3.5 fill-[#8c7851] text-[#8c7851]" />
-              <span className="font-bold text-[#424231] font-sans text-xs">{product.averageRating}</span>
-              <span className="text-[#8c7851] font-sans text-[11px]">({product.reviewCount})</span>
+              <Star className="w-3.5 h-3.5 fill-[#b85271] text-[#b85271]" />
+              <span className="font-bold text-[#4a2831] font-sans text-xs">{product.averageRating}</span>
+              <span className="text-[#b85271] font-sans text-[11px]">({product.reviewCount})</span>
             </button>
           </div>
 
           {/* Title */}
           <h3
             onClick={() => onSelectProduct(product)}
-            className="text-lg font-serif font-bold text-[#424231] hover:text-[#8c7851] transition cursor-pointer leading-snug line-clamp-1"
+            className="text-lg font-serif font-bold text-[#4a2831] hover:text-[#d66880] transition cursor-pointer leading-snug line-clamp-1"
           >
             {product.title}
           </h3>
 
-          <p className="text-[#706d5c] font-sans text-xs line-clamp-2 mt-1 leading-relaxed">
+          <p className="text-[#8a4e5d] font-sans text-xs line-clamp-2 mt-1 leading-relaxed">
             {product.description}
           </p>
         </div>
 
         {/* Variant Selector & Price */}
-        <div className="space-y-2.5 pt-2 border-t border-[#e8e2d6]">
+        <div className="space-y-2.5 pt-2 border-t border-[#f3d3dc]">
           {product.variants.length > 1 && (
             <div>
               <select
                 value={selectedVariantId}
                 onChange={e => setSelectedVariantId(e.target.value)}
-                className="w-full bg-[#fdfaf6] text-[#424231] text-xs font-sans rounded-xl px-2.5 py-1.5 border border-[#e8e2d6] focus:outline-none focus:border-[#5a5a40]"
+                className="w-full bg-[#fff9fa] text-[#4a2831] text-xs font-sans rounded-xl px-2.5 py-1.5 border border-[#f3d3dc] focus:outline-none focus:border-[#d66880]"
               >
                 {product.variants.map(variant => (
                   <option key={variant.id} value={variant.id}>
@@ -142,17 +142,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           <div className="flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-[#5a5a40] font-sans">
+              <span className="text-xl font-bold text-[#83384f] font-sans">
                 ${currentVariant.price.toFixed(2)}
               </span>
               {currentVariant.compareAtPrice && currentVariant.compareAtPrice > currentVariant.price && (
-                <span className="text-xs text-[#a39a82] line-through font-sans">
+                <span className="text-xs text-[#c492a0] line-through font-sans">
                   ${currentVariant.compareAtPrice.toFixed(2)}
                 </span>
               )}
             </div>
 
-            <span className="text-[10px] text-[#8c7851] font-sans">
+            <span className="text-[10px] text-[#b85271] font-sans">
               Synced {new Date(product.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </span>
           </div>
@@ -161,9 +161,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button
               onClick={() => onSelectProduct(product)}
-              className="w-full py-2.5 px-3 rounded-full bg-[#f0ede4] hover:bg-[#e8e2d6] text-[#5a5a40] text-[10px] font-sans font-semibold uppercase tracking-wider border border-[#d9d0c1] transition flex items-center justify-center gap-1"
+              className="w-full py-2.5 px-3 rounded-full bg-[#fde8ee] hover:bg-[#f8d7e0] text-[#83384f] text-[10px] font-sans font-semibold uppercase tracking-wider border border-[#f2bdca] transition flex items-center justify-center gap-1"
             >
-              <Star className="w-3.5 h-3.5 text-[#8c7851] fill-[#8c7851]/20" />
+              <Star className="w-3.5 h-3.5 text-[#b85271] fill-[#b85271]/20" />
               <span>Reviews</span>
             </button>
 
@@ -172,8 +172,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               disabled={isOutOfStock}
               className={`w-full py-2.5 px-3 rounded-full text-[10px] font-sans font-semibold uppercase tracking-wider transition flex items-center justify-center gap-1 ${
                 isOutOfStock
-                  ? 'bg-[#e8e2d6] text-[#a39a82] border border-[#d9d0c1] cursor-not-allowed'
-                  : 'bg-[#5a5a40] hover:bg-[#4a4a35] text-white shadow-xs'
+                  ? 'bg-[#f2d8e0] text-[#c08d9b] border border-[#ebd0d8] cursor-not-allowed'
+                  : 'bg-[#d66880] hover:bg-[#c2546c] text-white shadow-xs'
               }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />

@@ -1,6 +1,6 @@
 {
-  "name": "Chiffon Bakery - Shopify Sync & Ordering",
-  "description": "Chiffon cake ordering app with automated Shopify store product import, real-time inventory and pricing sync, shopping cart, and customer reviews on products and main page.",
+  "name": "Anytimebakes",
+  "description": "Anytimebakes online ordering app with automated Shopify store product import, real-time inventory and pricing sync, shopping cart, and customer reviews.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

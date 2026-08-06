@@ -266,7 +266,7 @@ export default function App() {
   const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#fdfaf6] text-[#424231] flex flex-col font-sans selection:bg-[#5a5a40] selection:text-white">
+    <div className="min-h-screen bg-[#fff5f7] text-[#4a2831] flex flex-col font-sans selection:bg-[#d66880] selection:text-white">
       
       {/* Header Bar */}
       <Header
@@ -296,21 +296,21 @@ export default function App() {
               totalProductsCount={products.length}
             />
 
-            {/* Chiffon Cake Catalog Section */}
+            {/* Cake Catalog Section */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
               
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#e8e2d6] pb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#f3d3dc] pb-4">
                 <div>
-                  <h2 className="text-2xl font-serif font-bold text-[#5a5a40] flex items-center gap-2">
-                    <Cake className="w-6 h-6 text-[#8c7851]" />
-                    <span>Fresh Baked Chiffon Collection</span>
+                  <h2 className="text-2xl font-serif font-bold text-[#83384f] flex items-center gap-2">
+                    <Cake className="w-6 h-6 text-[#b85271]" />
+                    <span>Fresh Baked Cake Collection</span>
                   </h2>
-                  <p className="text-xs text-[#706d5c] mt-1 font-sans">
+                  <p className="text-xs text-[#8a4e5d] mt-1 font-sans">
                     Showing {filteredProducts.length} cake option(s) • Live inventory updated every {shopifyConfig.autoSyncInterval / 1000}s
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[#5a5a40] font-sans font-bold bg-[#f0ede4] px-3.5 py-1.5 rounded-full border border-[#d9d0c1]">
+                <div className="flex items-center gap-2 text-xs text-[#83384f] font-sans font-bold bg-[#fde8ee] px-3.5 py-1.5 rounded-full border border-[#f2bdca]">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Shopify Storefront API Active</span>
                 </div>
@@ -318,17 +318,17 @@ export default function App() {
 
               {/* Product Cards Grid */}
               {filteredProducts.length === 0 ? (
-                <div className="text-center py-16 bg-white rounded-[24px] border border-[#e8e2d6] p-8 space-y-4 shadow-xs">
-                  <Cake className="w-12 h-12 text-[#8c7851] mx-auto" />
-                  <h3 className="text-lg font-serif font-semibold text-[#5a5a40]">
-                    No chiffon cakes found
+                <div className="text-center py-16 bg-white rounded-[24px] border border-[#f3d3dc] p-8 space-y-4 shadow-xs">
+                  <Cake className="w-12 h-12 text-[#b85271] mx-auto" />
+                  <h3 className="text-lg font-serif font-semibold text-[#83384f]">
+                    No cakes found
                   </h3>
-                  <p className="text-xs text-[#706d5c] max-w-sm mx-auto font-sans">
+                  <p className="text-xs text-[#8a4e5d] max-w-sm mx-auto font-sans">
                     Try adjusting your flavor filter or search terms. You can also re-sync with your Shopify store.
                   </p>
                   <button
                     onClick={() => { setSelectedFlavor('All'); setSearchQuery(''); }}
-                    className="px-5 py-2.5 bg-[#5a5a40] text-white font-sans font-bold text-xs uppercase tracking-widest rounded-full hover:bg-[#4a4a35] transition shadow-xs"
+                    className="px-5 py-2.5 bg-[#d66880] text-white font-sans font-bold text-xs uppercase tracking-widest rounded-full hover:bg-[#c2546c] transition shadow-xs"
                   >
                     Reset Filters
                   </button>
@@ -372,19 +372,19 @@ export default function App() {
       <LiveInventoryTicker events={inventoryEvents} />
 
       {/* Footer */}
-      <footer className="bg-[#f0ede4] border-t border-[#e8e2d6] text-[#706d5c] py-12 px-4 sm:px-6 lg:px-8">
+      <footer className="bg-[#fde8ee] border-t border-[#f3d3dc] text-[#8a4e5d] py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-sans">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#5a5a40] text-white flex items-center justify-center font-bold">
-              C
+            <div className="w-8 h-8 rounded-full bg-[#d66880] text-white flex items-center justify-center font-bold">
+              A
             </div>
             <div>
-              <p className="font-serif font-bold text-[#5a5a40] text-sm">Chiffon & Co. Bakery Atelier</p>
-              <p className="text-[#706d5c]">Real-Time Shopify Store Integration & Ordering System</p>
+              <p className="font-serif font-bold text-[#83384f] text-sm">Anytimebakes</p>
+              <p className="text-[#8a4e5d]">Real-Time Shopify Store Integration & Ordering System</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-6 text-[#706d5c]">
+          <div className="flex items-center gap-6 text-[#8a4e5d]">
             <span>Shopify Storefront API Connected</span>
             <span>•</span>
             <span>100% Real-time Inventory Sync</span>

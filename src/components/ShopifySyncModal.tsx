@@ -91,20 +91,20 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#424231]/40 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
-      <div className="bg-[#fdfaf6] border border-[#e8e2d6] w-full max-w-2xl rounded-[32px] shadow-2xl text-[#424231] overflow-hidden relative max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#4a2831]/40 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+      <div className="bg-[#fff5f7] border border-[#f3d3dc] w-full max-w-2xl rounded-[32px] shadow-2xl text-[#4a2831] overflow-hidden relative max-h-[90vh] flex flex-col">
         
         {/* Modal Header */}
-        <div className="p-6 border-b border-[#e8e2d6] flex items-center justify-between bg-[#fdfaf6]">
+        <div className="p-6 border-b border-[#f3d3dc] flex items-center justify-between bg-[#fff5f7]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#f0ede4] border border-[#d9d0c1] flex items-center justify-center text-[#8c7851]">
+            <div className="w-10 h-10 rounded-full bg-[#fde8ee] border border-[#f2bdca] flex items-center justify-center text-[#b85271]">
               <Store className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-xl text-[#5a5a40]">
+              <h3 className="font-serif font-bold text-xl text-[#83384f]">
                 Shopify Auto-Import & Real-time Sync
               </h3>
-              <p className="text-xs text-[#706d5c] font-sans">
+              <p className="text-xs text-[#8a4e5d] font-sans">
                 Connect live Shopify Storefront API or Import Feed
               </p>
             </div>
@@ -112,20 +112,20 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#f0ede4] hover:bg-[#e8e2d6] text-[#5a5a40] flex items-center justify-center transition border border-[#d9d0c1]"
+            className="w-8 h-8 rounded-full bg-[#fde8ee] hover:bg-[#f8d7e0] text-[#83384f] flex items-center justify-center transition border border-[#f2bdca]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#e8e2d6] bg-[#f0ede4] px-6 pt-3 gap-3 text-xs font-sans font-bold">
+        <div className="flex border-b border-[#f3d3dc] bg-[#fceef1] px-6 pt-3 gap-3 text-xs font-sans font-bold">
           <button
             onClick={() => setActiveTab('credentials')}
             className={`pb-3 border-b-2 transition flex items-center gap-2 ${
               activeTab === 'credentials'
-                ? 'border-[#8c7851] text-[#5a5a40] font-bold'
-                : 'border-transparent text-[#706d5c] hover:text-[#424231]'
+                ? 'border-[#b85271] text-[#83384f] font-bold'
+                : 'border-transparent text-[#8a4e5d] hover:text-[#4a2831]'
             }`}
           >
             <Key className="w-3.5 h-3.5" />
@@ -136,8 +136,8 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
             onClick={() => setActiveTab('import_json')}
             className={`pb-3 border-b-2 transition flex items-center gap-2 ${
               activeTab === 'import_json'
-                ? 'border-[#8c7851] text-[#5a5a40] font-bold'
-                : 'border-transparent text-[#706d5c] hover:text-[#424231]'
+                ? 'border-[#b85271] text-[#83384f] font-bold'
+                : 'border-transparent text-[#8a4e5d] hover:text-[#4a2831]'
             }`}
           >
             <FileJson className="w-3.5 h-3.5" />
@@ -149,17 +149,17 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
         <div className="overflow-y-auto p-6 space-y-6 flex-1">
           
           {/* Status Box */}
-          <div className="bg-white p-4 rounded-[24px] border border-[#e8e2d6] space-y-2 shadow-xs">
+          <div className="bg-white p-4 rounded-[24px] border border-[#f3d3dc] space-y-2 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-sans uppercase font-bold text-[#706d5c] flex items-center gap-2">
-                <span className={`w-2.5 h-2.5 rounded-full ${isSyncing ? 'bg-[#8c7851] animate-ping' : 'bg-emerald-500'}`}></span>
+              <span className="text-xs font-sans uppercase font-bold text-[#8a4e5d] flex items-center gap-2">
+                <span className={`w-2.5 h-2.5 rounded-full ${isSyncing ? 'bg-[#b85271] animate-ping' : 'bg-emerald-500'}`}></span>
                 Sync Engine Status: <strong className="text-emerald-700">{shopifyConfig.status.toUpperCase()}</strong>
               </span>
 
               <button
                 onClick={onTriggerSync}
                 disabled={isSyncing}
-                className="text-xs text-[#8c7851] hover:text-[#5a5a40] font-sans font-bold flex items-center gap-1 bg-[#f0ede4] px-3 py-1.5 rounded-full border border-[#d9d0c1] transition"
+                className="text-xs text-[#b85271] hover:text-[#83384f] font-sans font-bold flex items-center gap-1 bg-[#fde8ee] px-3 py-1.5 rounded-full border border-[#f2bdca] transition"
               >
                 <RefreshCw className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
                 <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -167,7 +167,7 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
             </div>
 
             {lastSyncMsg && (
-              <p className="text-xs text-[#706d5c] font-sans bg-[#fdfaf6] p-3 rounded-2xl border border-[#e8e2d6]">
+              <p className="text-xs text-[#8a4e5d] font-sans bg-[#fff5f7] p-3 rounded-2xl border border-[#f3d3dc]">
                 {lastSyncMsg}
               </p>
             )}
@@ -177,14 +177,14 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
             /* Credentials Form */
             <form onSubmit={handleSaveConfig} className="space-y-4">
               
-              <div className="space-y-3 bg-white p-5 rounded-[24px] border border-[#e8e2d6] shadow-xs">
-                <h4 className="text-xs font-sans uppercase font-bold text-[#8c7851] tracking-wider flex items-center gap-1.5">
+              <div className="space-y-3 bg-white p-5 rounded-[24px] border border-[#f3d3dc] shadow-xs">
+                <h4 className="text-xs font-sans uppercase font-bold text-[#b85271] tracking-wider flex items-center gap-1.5">
                   <Store className="w-3.5 h-3.5" />
                   <span>Shopify Storefront API Credentials</span>
                 </h4>
 
                 <div>
-                  <label className="block text-xs font-sans text-[#706d5c] mb-1">
+                  <label className="block text-xs font-sans text-[#8a4e5d] mb-1">
                     Shopify Myshopify Domain *
                   </label>
                   <input
@@ -193,15 +193,15 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                     placeholder="e.g. chiffon-atelier.myshopify.com"
                     value={shopDomain}
                     onChange={e => setShopDomain(e.target.value)}
-                    className="w-full bg-[#fdfaf6] text-[#424231] text-xs font-sans px-3.5 py-2.5 rounded-full border border-[#e8e2d6] focus:outline-none focus:border-[#5a5a40]"
+                    className="w-full bg-[#fff9fa] text-[#4a2831] text-xs font-sans px-3.5 py-2.5 rounded-full border border-[#f3d3dc] focus:outline-none focus:border-[#d66880]"
                   />
-                  <span className="text-[10px] text-[#706d5c] font-sans mt-1 block">
+                  <span className="text-[10px] text-[#8a4e5d] font-sans mt-1 block">
                     Enter your Shopify store domain or leave default for demo mode.
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans text-[#706d5c] mb-1">
+                  <label className="block text-xs font-sans text-[#8a4e5d] mb-1">
                     Shopify Storefront API Access Token (Optional)
                   </label>
                   <input
@@ -209,28 +209,28 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                     placeholder="shpat_xxxxxxxxxxxxxxxxxxxxxxxx"
                     value={accessToken}
                     onChange={e => setAccessToken(e.target.value)}
-                    className="w-full bg-[#fdfaf6] text-[#424231] text-xs font-sans px-3.5 py-2.5 rounded-full border border-[#e8e2d6] focus:outline-none focus:border-[#5a5a40]"
+                    className="w-full bg-[#fff9fa] text-[#4a2831] text-xs font-sans px-3.5 py-2.5 rounded-full border border-[#f3d3dc] focus:outline-none focus:border-[#d66880]"
                   />
-                  <span className="text-[10px] text-[#706d5c] font-sans mt-1 block">
+                  <span className="text-[10px] text-[#8a4e5d] font-sans mt-1 block">
                     Generate in your Shopify Admin -&gt; Apps -&gt; Storefront API.
                   </span>
                 </div>
               </div>
 
               {/* Sync Interval Settings */}
-              <div className="space-y-3 bg-white p-5 rounded-[24px] border border-[#e8e2d6] shadow-xs">
-                <h4 className="text-xs font-sans uppercase font-bold text-[#8c7851] tracking-wider flex items-center gap-1.5">
+              <div className="space-y-3 bg-white p-5 rounded-[24px] border border-[#f3d3dc] shadow-xs">
+                <h4 className="text-xs font-sans uppercase font-bold text-[#b85271] tracking-wider flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5" />
                   <span>Real-Time Inventory & Price Sync Settings</span>
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-sans text-[#706d5c] mb-1">Auto-Sync Frequency</label>
+                    <label className="block text-xs font-sans text-[#8a4e5d] mb-1">Auto-Sync Frequency</label>
                     <select
                       value={autoSyncInterval}
                       onChange={e => setAutoSyncInterval(Number(e.target.value))}
-                      className="w-full bg-[#fdfaf6] text-[#424231] text-xs font-sans px-3 py-2.5 rounded-full border border-[#e8e2d6] focus:outline-none focus:border-[#5a5a40]"
+                      className="w-full bg-[#fff9fa] text-[#4a2831] text-xs font-sans px-3 py-2.5 rounded-full border border-[#f3d3dc] focus:outline-none focus:border-[#d66880]"
                     >
                       <option value={5000}>Every 5 Seconds (High Frequency)</option>
                       <option value={15000}>Every 15 Seconds (Default)</option>
@@ -240,7 +240,7 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-sans text-[#706d5c] mb-1">Enable Automatic Polling</label>
+                    <label className="block text-xs font-sans text-[#8a4e5d] mb-1">Enable Automatic Polling</label>
                     <div className="flex items-center gap-3 pt-1.5">
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -249,9 +249,9 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                           onChange={e => setSyncEnabled(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-9 h-5 bg-[#d9d0c1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#e8e2d6] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#5a5a40]"></div>
+                        <div className="w-9 h-5 bg-[#f2bdca] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#f3d3dc] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#d66880]"></div>
                       </label>
-                      <span className="text-xs font-sans text-[#424231]">
+                      <span className="text-xs font-sans text-[#4a2831]">
                         {syncEnabled ? 'Active Auto-Sync' : 'Paused'}
                       </span>
                     </div>
@@ -263,14 +263,14 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-full bg-[#f0ede4] text-[#5a5a40] text-xs font-sans font-medium hover:bg-[#e8e2d6]"
+                  className="px-4 py-2.5 rounded-full bg-[#fde8ee] text-[#83384f] text-xs font-sans font-medium hover:bg-[#f8d7e0]"
                 >
                   Close
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-6 py-2.5 rounded-full bg-[#5a5a40] hover:bg-[#4a4a35] text-white font-sans font-bold text-xs uppercase tracking-widest transition shadow-xs"
+                  className="px-6 py-2.5 rounded-full bg-[#d66880] hover:bg-[#c2546c] text-white font-sans font-bold text-xs uppercase tracking-widest transition shadow-xs"
                 >
                   {isSaving ? 'Saving & Syncing...' : 'Save & Import Shopify Products'}
                 </button>
@@ -281,15 +281,15 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
             /* JSON Feed Import Tab */
             <form onSubmit={handleJsonSubmit} className="space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-[#706d5c] font-sans">
+                <p className="text-xs text-[#8a4e5d] font-sans">
                   Paste raw JSON array of chiffon cake products exported from Shopify or a custom feed.
                 </p>
                 <button
                   type="button"
                   onClick={handleLoadSampleJson}
-                  className="text-xs text-[#8c7851] hover:underline flex items-center gap-1 font-sans font-bold"
+                  className="text-xs text-[#b85271] hover:underline flex items-center gap-1 font-sans font-bold"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#8c7851]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#b85271]" />
                   <span>Load Sample JSON</span>
                 </button>
               </div>
@@ -300,11 +300,11 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                 placeholder='[ { "title": "Pandan Chiffon", "price": 32.00, "inventoryQuantity": 10 } ]'
                 value={jsonInput}
                 onChange={e => setJsonInput(e.target.value)}
-                className="w-full bg-white text-[#424231] font-mono text-xs p-3.5 rounded-2xl border border-[#e8e2d6] focus:outline-none focus:border-[#5a5a40]"
+                className="w-full bg-white text-[#4a2831] font-mono text-xs p-3.5 rounded-2xl border border-[#f3d3dc] focus:outline-none focus:border-[#d66880]"
               />
 
               {importStatusMsg && (
-                <p className="text-xs font-sans p-3 rounded-2xl bg-white border border-[#e8e2d6] text-[#8c7851]">
+                <p className="text-xs font-sans p-3 rounded-2xl bg-white border border-[#f3d3dc] text-[#b85271]">
                   {importStatusMsg}
                 </p>
               )}
@@ -313,13 +313,13 @@ export const ShopifySyncModal: React.FC<ShopifySyncModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-full bg-[#f0ede4] text-[#5a5a40] text-xs font-sans font-medium hover:bg-[#e8e2d6]"
+                  className="px-4 py-2.5 rounded-full bg-[#fde8ee] text-[#83384f] text-xs font-sans font-medium hover:bg-[#f8d7e0]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full bg-[#5a5a40] hover:bg-[#4a4a35] text-white font-sans font-bold text-xs uppercase tracking-widest transition shadow-xs"
+                  className="px-6 py-2.5 rounded-full bg-[#d66880] hover:bg-[#c2546c] text-white font-sans font-bold text-xs uppercase tracking-widest transition shadow-xs"
                 >
                   Import Products into Store
                 </button>
