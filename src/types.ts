@@ -6,7 +6,8 @@ export type CakeFlavor =
   | 'Hojicha'
   | 'Berry Vanilla'
   | 'Citrus Orange'
-  | 'Espresso Hazelnut';
+  | 'Espresso Hazelnut'
+  | string;
 
 export interface CakeVariant {
   id: string;
